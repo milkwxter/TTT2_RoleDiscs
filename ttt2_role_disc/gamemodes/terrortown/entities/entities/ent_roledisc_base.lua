@@ -87,7 +87,7 @@ if SERVER then
 		
 		-- CVAR: optionally alert players
 		if GetConVar("ttt2_roledisc_alert_on_use"):GetBool() then
-			LANG.MsgAll("A terrorist has used a role disc!", nil, MSG_MSTACK_WARN)
+			LANG.MsgAll("ttt2_roledisc_alert_use", nil, MSG_MSTACK_WARN)
 		end
 		
         -- delete item so he cant use it again
@@ -142,10 +142,12 @@ if CLIENT then
         tData:EnableOutline()
         tData:SetOutlineColor(client:GetRoleColor())
 
-        tData:SetTitle(TryT(ent.PrintName))
-        tData:SetSubtitle("Press [E] to use the role disc.")
+        tData:SetTitle(TryT("ttt2_roledisc_name"))
+        tData:SetSubtitle(TryT("ttt2_roledisc_directions"))
 
-        tData:AddDescriptionLine("Upon use, your role will transform into the role stored upon this disc.")
-		tData:AddDescriptionLine("STORED ROLE: [ " .. role.name .. " ]", role.color)
+        tData:AddDescriptionLine(TryT("ttt2_roledisc_explanation"))
+		tData:AddDescriptionLine(ParT("ttt2_roledisc_stored_role", {
+                    storedRole = role.name,
+                }), role.color)
     end)
 end
